@@ -1,10 +1,14 @@
 import { ChordDiagram } from "@/components/ChordDiagram";
 import { CoupangCard } from "@/components/CoupangCard";
 import { H2, PageHead } from "@/components/PageHead";
-import { BARRE_CHORDS, CHORDS, type Chord } from "@/lib/chords";
+import { BARRE_CHORDS, CHORDS, EASY_CHORDS, FIRST_SONGS, SEVENTH_CHORDS, type Chord } from "@/lib/chords";
 import { pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta("/chords", "기타 코드: 오픈코드 8개 + F·Bm 바레코드", "통기타 필수 오픈코드 8개(Em, E, Am, A, C, G, D, Dm)와 F·Bm 바레코드 운지 그림과 코드 전환 가속 공식을 정리했어요.");
+export const metadata = pageMeta(
+  "/chords",
+  "기타 코드: 오픈코드 8개 + 7th + 쉬운 코드 + F·Bm 바레코드",
+  "통기타 필수 오픈코드 8개(Em, E, Am, A, C, G, D, Dm), 7th 코드, 아이·왕초보용 쉬운 코드, F·Bm 바레코드 운지 그림과 코드 전환 가속 공식을 정리했어요.",
+);
 
 const sym = (f: number) => (f < 0 ? "X" : f === 0 ? "O" : String(f));
 
@@ -13,7 +17,7 @@ function Card({ c }: { c: Chord }) {
     <li className="rounded-lg border border-line bg-card p-3">
       <div className="flex items-baseline justify-between">
         <span className="font-serif text-2xl text-terra">{c.name}</span>
-        <span className="text-[11px] text-muted">{c.week} 차</span>
+        {c.week ? <span className="text-[11px] text-muted">{c.week} 차</span> : null}
       </div>
       <p className="text-[11px] text-muted">{c.label}</p>
       <ChordDiagram chord={c} />
@@ -42,6 +46,22 @@ export default function Chords() {
         먼저 <b className="text-ink">Em, Am, C, G</b> 네 개로 시작해요. 한 줄씩 튕겨 보며 버징(지지직)이나 죽은 줄이 없는지 확인하고, 손가락을 프렛 쇠막대 바로 뒤에 붙이면 절반의 힘으로도 맑은 소리가 나요.
       </p>
 
+      <H2 id="easy">아이·왕초보용 쉬운 코드</H2>
+      <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {EASY_CHORDS.map((c) => (
+          <Card key={c.name} c={c} />
+        ))}
+      </ul>
+      <p className="mt-4 text-sm leading-7 text-muted">손가락 하나로도 소리가 나니, 정식 코드를 잡기 전에 이 모양부터 익혀 보세요. 안 치는 줄(×)은 피크가 닿지 않게 조심해요.</p>
+
+      <H2 id="seventh">7th 코드</H2>
+      <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+        {SEVENTH_CHORDS.map((c) => (
+          <Card key={c.name} c={c} />
+        ))}
+      </ul>
+      <p className="mt-4 text-sm leading-7 text-muted">7th 코드는 다음 코드(예: G7에서 C)로 넘어가려는 긴장감을 만든다.</p>
+
       <CoupangCard kind="tuner" />
 
       <H2 id="barre">바레코드 2개 (4~5주 차)</H2>
@@ -53,6 +73,16 @@ export default function Chords() {
       <p className="mt-3 text-sm leading-7 text-muted">
         F는 E 코드 모양을 한 프렛 위로 옮기고 검지로 막은 것, Bm은 Am 모양을 두 프렛 위로 옮기고 검지로 막은 것이에요. 처음엔 검지로 1·2번줄만 누르는 <b className="text-ink">약식 F</b>로 시작해 단계적으로 늘려 가요.
       </p>
+
+      <H2 id="first-songs">아이와 함께 치는 첫 곡</H2>
+      <ul className="mt-4 divide-y divide-line overflow-hidden rounded-lg border border-line bg-card">
+        {FIRST_SONGS.map((song) => (
+          <li key={song.title} className="flex items-baseline justify-between gap-3 px-4 py-3">
+            <span className="text-sm font-medium text-ink">{song.title}</span>
+            <span className="font-mono text-xs tracking-wider text-terra">{song.chords.join(", ")}</span>
+          </li>
+        ))}
+      </ul>
 
       <H2 id="speed">코드 전환 속도를 2배로 만드는 공식</H2>
       <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-7 text-muted">

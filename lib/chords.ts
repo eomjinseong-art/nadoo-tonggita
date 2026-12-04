@@ -6,7 +6,7 @@ export type Chord = {
   frets: number[];
   fingers: number[];
   barre?: { fret: number; finger: 1; from: number; to: number };
-  week: string;
+  week?: string;
   tip: string;
 };
 
@@ -19,6 +19,34 @@ export const CHORDS: Chord[] = [
   { name: "G", label: "지", frets: [3, 2, 0, 0, 0, 3], fingers: [3, 2, 0, 0, 0, 4], week: "1주", tip: "약지·중지·새끼로 잡아야 G↔C 전환이 빨라져요." },
   { name: "D", label: "디", frets: [-1, -1, 0, 2, 3, 2], fingers: [0, 0, 0, 1, 3, 2], week: "2주", tip: "역삼각형 모양. 6·5번줄은 치지 않고 4번줄부터 아래 4줄만 쳐요." },
   { name: "Dm", label: "디마이너", frets: [-1, -1, 0, 2, 3, 1], fingers: [0, 0, 0, 2, 3, 1], week: "2주", tip: "D에서 1번줄만 1프렛으로 낮춘 모양. 4번줄부터 4줄만 쳐요." },
+];
+
+export const SEVENTH_CHORDS: Chord[] = [
+  { name: "G7", label: "지세븐", frets: [3, 2, 0, 0, 0, 1], fingers: [3, 2, 0, 0, 0, 1], tip: "6번줄 3프렛 약지, 5번줄 2프렛 중지, 1번줄 1프렛 검지." },
+  { name: "C7", label: "씨세븐", frets: [-1, 3, 2, 3, 1, 0], fingers: [0, 3, 2, 4, 1, 0], tip: "C에서 새끼로 3번줄 3프렛만 더하면 돼요. 6번줄은 치지 않아요." },
+  { name: "D7", label: "디세븐", frets: [-1, -1, 0, 2, 1, 2], fingers: [0, 0, 0, 2, 1, 3], tip: "3번줄 2프렛 중지, 2번줄 1프렛 검지, 1번줄 2프렛 약지. 6·5번줄은 치지 않아요." },
+  { name: "A7", label: "에이세븐", frets: [-1, 0, 2, 0, 2, 0], fingers: [0, 0, 2, 0, 3, 0], tip: "4번줄 2프렛 중지, 2번줄 2프렛 약지. 6번줄은 치지 않아요." },
+  { name: "E7", label: "이세븐", frets: [0, 2, 0, 1, 0, 0], fingers: [0, 2, 0, 1, 0, 0], tip: "5번줄 2프렛 중지, 3번줄 1프렛 검지. 6줄 모두 쳐요." },
+];
+
+export const EASY_CHORDS: Chord[] = [
+  { name: "쉬운 G7", label: "검지 하나로", frets: [-1, -1, 0, 0, 0, 1], fingers: [0, 0, 0, 0, 0, 1], tip: "검지로 1번줄 1프렛만 누르고 4~1번줄만 쳐요." },
+  { name: "쉬운 C", label: "검지 하나로", frets: [-1, -1, -1, 0, 1, 0], fingers: [0, 0, 0, 0, 1, 0], tip: "검지로 2번줄 1프렛만 누르고 3~1번줄만 쳐요." },
+  { name: "쉬운 G", label: "약지 하나로", frets: [-1, -1, 0, 0, 0, 3], fingers: [0, 0, 0, 0, 0, 3], tip: "약지로 1번줄 3프렛만 누르고 4~1번줄만 쳐요." },
+  { name: "쉬운 Em", label: "두 손가락", frets: [0, 2, 2, 0, 0, 0], fingers: [0, 2, 3, 0, 0, 0], tip: "5번줄과 4번줄 2프렛을 누르고 전체 줄을 쳐요." },
+];
+
+export type FirstSong = {
+  title: string;
+  chords: string[];
+};
+
+export const FIRST_SONGS: FirstSong[] = [
+  { title: "곰 세 마리", chords: ["C", "G7"] },
+  { title: "나비야", chords: ["C", "G7"] },
+  { title: "학교종이 땡땡땡", chords: ["C", "G7"] },
+  { title: "작은 별", chords: ["C", "F", "G7"] },
+  { title: "예수 사랑하심은", chords: ["G", "C", "D"] },
 ];
 
 export const BARRE_CHORDS: Chord[] = [
